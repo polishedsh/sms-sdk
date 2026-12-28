@@ -3,11 +3,6 @@ title: "MCP server"
 description: "Expose an SmsClient over stdio or Streamable HTTP with @opencoredev/sms-sdk/mcp: zero dependencies, dry-run send previews by default."
 ---
 
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-`@opencoredev/sms-sdk/mcp` and `sms-sdk mcp` ship in 0.2.0. The current npm version, 0.1.1, does not include them yet. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
-
 `@opencoredev/sms-sdk/mcp` wraps an `SmsClient` in a zero-dependency Model Context Protocol (MCP) server over JSON-RPC 2.0 (`2025-06-18`, `2025-03-26`, and `2024-11-05`). Use it to give coding agents or internal tools structured SMS validation, segment estimation, message lookup, and guarded sending.
 
 ## Quick start (CLI stdio)

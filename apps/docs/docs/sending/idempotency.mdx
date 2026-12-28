@@ -65,7 +65,7 @@ Without a store, keys still help a little: two `send()` calls with the same key 
 
 ## What happens on a repeat key
 
-The SDK compares the new send with the stored one by a SHA-256 fingerprint of `to`, `from`, `fromByAdapter`, `body`, `mediaUrls`, `sendAt`, `validityPeriodSec`, `webhookUrl`, and any `providerOptions` for adapters the client has. `fromByAdapter` is part of it from 0.2.0. {/* unreleased: remove when sms-sdk#6 ships */}
+The SDK compares the new send with the stored one by a SHA-256 fingerprint of `to`, `from`, `fromByAdapter`, `body`, `mediaUrls`, `sendAt`, `validityPeriodSec`, `webhookUrl`, and any `providerOptions` for adapters the client has. `fromByAdapter` is part of it from 0.2.0.
 
 | Stored record | Same message | Different message |
 | --- | --- | --- |
@@ -85,11 +85,6 @@ When a send throws `HandoffUnknownError`, the store marks the key unknown, and e
 1. Look the message up with the provider: its console, its message list API, or a status webhook for that recipient around that time. An unknown outcome has no provider ID, so [`sms.getMessage()`](/reference/create-sms-client#smsgetmessageproviderid-options) helps only once you have one, for example from a status webhook. An `undefined` lookup is not proof that the provider never created the message, because some providers, such as Vonage, add the record shortly after sending.
 2. If the provider has the message, stop. It went out.
 3. If the provider confirms it never accepted the message, delete the record and send again. If you can't confirm either way, keep the record.
-
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-`sms.getMessage()` ships in 0.2.0. The current npm version, 0.1.1, doesn't have it. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
 
 ```ts
 import { memoryIdempotencyStore } from "@opencoredev/sms-sdk";
@@ -114,7 +109,7 @@ Twilio doesn't: its Message resource documents no idempotency key. Telnyx docume
 
 ### Do batch sends use the same keys?
 
-Yes. `sms.sendMany()` sends each item through `send()`, so give each item its own key. With a store, a retried batch with the same keys and messages returns the stored result for items that were already accepted, and items with an unknown outcome come back with `ok: false` and a `HandoffUnknownError`. Without a store, or after a record expires, those items send again. `sendMany()` ships in 0.2.0; on 0.1.1, loop over `send()`. {/* unreleased: remove when sms-sdk#6 ships */}
+Yes. `sms.sendMany()` sends each item through `send()`, so give each item its own key. With a store, a retried batch with the same keys and messages returns the stored result for items that were already accepted, and items with an unknown outcome come back with `ok: false` and a `HandoffUnknownError`. Without a store, or after a record expires, those items send again. On versions before 0.2.0, loop over `send()`.
 
 ## Next steps
 
