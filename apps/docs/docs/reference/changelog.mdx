@@ -5,12 +5,7 @@ description: "Release history for @opencoredev/sms-sdk."
 
 This page summarizes [`CHANGELOG.md`](https://github.com/opencoredev/sms-sdk/blob/main/packages/sms-sdk/CHANGELOG.md) in the repository, which is the canonical record.
 
-## Unreleased
-
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-These changes ship in 0.2.0. The current npm version is 0.1.1. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
+## 0.2.0
 
 - [`sms.sendMany(inputs, { concurrency?, signal? })`](/reference/send#smssendmanyinputs-options) sends batches with bounded concurrency (`1` to `100`, default `1`) and returns settled `{ ok, index, result | error }` outcomes in exact input order without discarding accepted messages on partial failure. Custom implementations of the `SmsClient` interface should add `sendMany`; `createSmsMcpServer` accepts the narrower four-method `SmsMcpClient` surface (`send`, `validate`, `getMessage`, `capabilities`).
 - [`bandwidth()`](/providers/bandwidth) now supports MMS (`mediaUrls`, sent as Bandwidth's `media` array; `body` may be empty for media-only MMS).

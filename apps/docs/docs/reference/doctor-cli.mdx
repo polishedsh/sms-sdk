@@ -5,7 +5,7 @@ sidebar:
 description: "sms-sdk CLI reference: doctor, providers, send, lookup, webhooks verify, and the stdio MCP server with safe dry-run defaults."
 ---
 
-The `sms-sdk` CLI checks provider configuration, previews and sends messages with dry-run defaults, looks up delivery status, verifies webhook signatures locally, and runs the stdio MCP server (`doctor` shipped in `0.1.0`; the other five commands ship in `0.2.0`).
+The `sms-sdk` CLI checks provider configuration, previews and sends messages with dry-run defaults, looks up delivery status, verifies webhook signatures locally, and runs the stdio MCP server (`doctor` shipped in `0.1.0`; the other five commands shipped in `0.2.0`).
 
 | Command | Purpose | Network |
 | --- | --- | --- |
@@ -118,11 +118,6 @@ Never pass `--live` in CI.
 
 ## Other CLI commands
 
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-`providers`, `send`, `lookup`, `webhooks verify`, and `mcp` ship in 0.2.0. The current npm version, 0.1.1, provides `sms-sdk doctor` only. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
-
 ### `sms-sdk providers [--json]`
 
 Lists all six built-in providers, their support status, capabilities (MMS, scheduling, validity period, webhook URL override, message lookup), required environment variables, and whether each provider has a complete credential set configured in env. Makes no network calls.
@@ -187,20 +182,20 @@ Prefer environment variables for secrets; passing `--auth-token`, `--signature-s
 
 | Flag | Env fallback | Notes |
 | --- | --- | --- |
-| `--provider <name>` | — | Required: `twilio`, `telnyx`, `plivo`, `vonage`, `bandwidth`, or `sinch` |
-| `--url <url>` | — | Request URL; defaults to `https://example.com/webhooks/sms` |
-| `--public-url <url>` | — | Public URL used for Twilio and Plivo signature verification behind a proxy |
-| `--method <GET\|POST>` | — | Defaults to `POST`; `GET` forbids `--body` |
-| `--body <text\|->` | — | Raw request body, or `-` to read from stdin (max 1 MiB); use `--body=...` for values starting with `--` |
-| `--header "Name: value"` | — | Repeatable request header |
-| `--trust-proxy` | — | Honors `X-Forwarded-Proto` / `X-Forwarded-Host` when resolving the signed URL |
-| `--tolerance-sec <sec>` | — | Replay window for Telnyx, Vonage, and Sinch HMAC (default `300`) |
+| `--provider <name>` | None | Required: `twilio`, `telnyx`, `plivo`, `vonage`, `bandwidth`, or `sinch` |
+| `--url <url>` | None | Request URL; defaults to `https://example.com/webhooks/sms` |
+| `--public-url <url>` | None | Public URL used for Twilio and Plivo signature verification behind a proxy |
+| `--method <GET\|POST>` | None | Defaults to `POST`; `GET` forbids `--body` |
+| `--body <text\|->` | None | Raw request body, or `-` to read from stdin (max 1 MiB); use `--body=...` for values starting with `--` |
+| `--header "Name: value"` | None | Repeatable request header |
+| `--trust-proxy` | None | Honors `X-Forwarded-Proto` / `X-Forwarded-Host` when resolving the signed URL |
+| `--tolerance-sec <sec>` | None | Replay window for Telnyx, Vonage, and Sinch HMAC (default `300`) |
 | `--auth-token <token>` | `TWILIO_AUTH_TOKEN`, `PLIVO_AUTH_TOKEN` | Twilio / Plivo signing secret (prefer env) |
 | `--public-key <base64>` | `TELNYX_PUBLIC_KEY` | Telnyx Ed25519 public key |
 | `--signature-secret <secret>` | `VONAGE_SIGNATURE_SECRET` | Vonage HS256 JWT secret (prefer env) |
 | `--username <user>` / `--password <pass>` | `BANDWIDTH_CALLBACK_USERNAME` / `BANDWIDTH_CALLBACK_PASSWORD`, `SINCH_WEBHOOK_USERNAME` / `SINCH_WEBHOOK_PASSWORD` | Basic auth credentials for Bandwidth or Sinch (prefer env) |
 | `--webhook-secret <secret>` | `SINCH_WEBHOOK_SECRET` | Sinch HMAC webhook secret (prefer env; cannot be combined with `--username`/`--password`) |
-| `--json` | — | Prints normalized events or `{ ok: false, error }` as JSON |
+| `--json` | None | Prints normalized events or `{ ok: false, error }` as JSON |
 
 Exit codes: `0` when signature and payload verify, `1` when verification fails, `2` on invalid flags.
 

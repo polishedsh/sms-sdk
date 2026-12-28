@@ -35,7 +35,7 @@ Prices change and depend on country, number type, and volume, so this post doesn
 | Provider | API | Webhook verification | Limits through SMS SDK | SMS SDK adapter |
 | --- | --- | --- | --- | --- |
 | Twilio | Programmable Messaging | HMAC-SHA1 with your Auth Token | Scheduling needs a Messaging Service sender | [Supported](/providers/twilio) |
-| Telnyx | Messaging API v2 | Ed25519 signature with a timestamp, checked against your public key | Alphanumeric senders need a messaging profile. `validityPeriodSec` ships in 0.2.0. | [Supported](/providers/telnyx) |
+| Telnyx | Messaging API v2 | Ed25519 signature with a timestamp, checked against your public key | Alphanumeric senders need a messaging profile. `validityPeriodSec` requires 0.2.0 or later. | [Supported](/providers/telnyx) |
 | Plivo | Message API v1 | HMAC-SHA256 (V2) with your Auth Token. The body isn't signed and there's no timestamp. | No scheduled sends. Plivo doesn't document its error bodies, so fewer rejections are recognized. | [Partial](/providers/plivo) |
 | Vonage | Messages API v1 | JWT (HS256) signed with your signature secret | No MMS or short codes. Basic auth gets no webhooks, so use JWT. | [Partial](/providers/vonage) |
 | Bandwidth | Messaging API v2 | Not signed. Checked with Basic credentials you set on the application. | Supports SMS and MMS. No per-message webhook URL or scheduled sends. | [Partial](/providers/bandwidth) |

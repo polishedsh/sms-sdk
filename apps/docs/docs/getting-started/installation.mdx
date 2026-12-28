@@ -11,7 +11,7 @@ npm install @opencoredev/sms-sdk
 
 The npm package is scoped: you install `@opencoredev/sms-sdk`. `opencoredev/sms-sdk` is the [GitHub repository](https://github.com/opencoredev/sms-sdk), not a package name. SMS SDK is an MIT-licensed library, not an SMS provider, and it charges nothing per message. It sends through your own provider account, and the provider bills you for usage. To try it with no account, follow the [quick start](/getting-started/quick-start), which sends through the in-memory `memory()` adapter.
 
-Checked against the npm release, 0.1.1, on 2026-12-05.
+Checked against version 0.2.0 on 2026-12-28.
 
 ## What a real send needs
 
@@ -34,11 +34,6 @@ Tests need none of these: the `memory()` adapter from `@opencoredev/sms-sdk/test
 
 ### ESM only
 
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-The `default` condition on the JavaScript entry points ships in 0.2.0. On the current npm version, 0.1.1, `import` is the only runtime condition on those entry points, so `require()` can't load the package on any Node.js version, and tools that resolve without `import` can't find it. Use `import` or `await import()` on 0.1.1. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
-
 Use `import`, from an ES module (`"type": "module"`, `.mjs`, or a TypeScript project that emits ESM). Every JavaScript entry point has `import` and `default` conditions that point at the same ESM files, so bundlers and tools that resolve without the `import` condition still find them. `require("@opencoredev/sms-sdk")` loads it only on Node.js versions that support `require()` of ES modules (20.19+ and 22.12+); on earlier Node.js 20 versions, use `await import("@opencoredev/sms-sdk")` from CommonJS.
 
 The package uses only web-standard APIs: `fetch`, `URL`, `AbortController`, `TextEncoder`, `crypto.randomUUID`, and Web Crypto. Telnyx webhook verification needs Ed25519 and Vonage JWT auth needs RSA signing; Node.js 20 and Bun 1.1 have both. Cloudflare Workers and Vercel Edge expose the same APIs, but SMS SDK is not tested on them yet.
@@ -60,11 +55,6 @@ Each part is its own subpath, and importing one adapter never loads another. The
 | `@opencoredev/sms-sdk/encoding` | `estimateSegments`, `isGsm7`, GSM-7 tables, `SEGMENT_LIMITS` |
 | `@opencoredev/sms-sdk/mcp` | `createSmsMcpServer()`, `serveSmsMcpStdio()`, and `createSmsMcpHttpHandler()` to put an `SmsClient` behind an [MCP server](/reference/mcp) |
 
-{/* unreleased: remove when sms-sdk#6 ships */}
-:::note[Coming in the next release, 0.2.0]
-`parseSmsWebhooks()`, the suppression-list helpers, and the `@opencoredev/sms-sdk/mcp` subpath ship in 0.2.0. The current npm version, 0.1.1, doesn't export them yet. Track it in [the release PR](https://github.com/opencoredev/sms-sdk/pull/6).
-:::
-
 ## Environment variables
 
 The SDK never reads environment variables itself; you pass values to the adapter. These are the names the examples and the [doctor CLI](/reference/doctor-cli) use:
@@ -85,4 +75,4 @@ Keep them in your server environment or secret manager, not in source control. T
 - [Quick start](/getting-started/quick-start)
 - [Test without a provider](/testing/local-testing)
 - [CLI](/reference/doctor-cli): check your provider setup from the terminal with `doctor`
-- [MCP server](/reference/mcp): connect a coding agent to your `SmsClient` (coming in 0.2.0; npm has 0.1.1)
+- [MCP server](/reference/mcp): connect a coding agent to your `SmsClient` (0.2.0 or later)
